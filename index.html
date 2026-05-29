@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha Página</title>
+  <style>
+    body {
+      background-color: black;
+      margin: 0;
+      padding: 40px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    img {
+      max-width: 90%;
+      width: 700px;
+      border-radius: 10px;
+    }
+
+    .caixa-link {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #1a1a1a;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 12px 16px;
+      width: 700px;
+      max-width: 90%;
+    }
+
+    .caixa-link input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .caixa-link button {
+      background-color: #e63946;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .caixa-link button:hover {
+      background-color: #c1121f;
+    }
+
+    .msg-copiado {
+      color: #4caf50;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      margin-top: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- IMAGEM -->
+  <img src="COLE_O_LINK_DA_IMAGEM_AQUI" alt="Imagem">
+
+  <!-- CAIXA DE LINK -->
+  <div class="caixa-link">
+    <input type="text" id="meuLink" value="COLE_O_SEU_LINK_AQUI" readonly>
+    <button onclick="copiarLink()">Copiar</button>
+  </div>
+
+  <p class="msg-copiado" id="msgCopiado">✅ Link copiado!</p>
+
+  <script>
+    function copiarLink() {
+      var link = document.getElementById("meuLink");
+      navigator.clipboard.writeText(link.value);
+      var msg = document.getElementById("msgCopiado");
+      msg.style.display = "block";
+      setTimeout(function() { msg.style.display = "none"; }, 2500);
+    }
+  </script>
+
+</body>
+</html>
